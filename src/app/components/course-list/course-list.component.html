@@ -1,0 +1,59 @@
+<div class="course-list-container">
+  <!-- Header with Network Status Badge -->
+  <header class="header">
+    <div class="header-content">
+      <h1 class="title">AI-Learn Course Catalog</h1>
+      <div class="network-badge" [ngClass]="networkStatusClass()">
+        <span class="status-indicator"></span>
+        <span>{{ networkStatus() }}</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Loading State -->
+  <div *ngIf="loading()" class="loading-container">
+    <div class="spinner"></div>
+    <p>Loading courses...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error() && !loading()" class="error-container">
+    <div class="error-message">
+      <h2>⚠️ Error</h2>
+      <p>{{ error() }}</p>
+      <button (click)="retry()" class="retry-button">Retry</button>
+    </div>
+  </div>
+
+  <!-- Courses Grid -->
+  <div *ngIf="!loading() && !error() && courses().length > 0" class="courses-grid">
+    <div *ngFor="let course of courses()" class="course-card">
+      <div class="course-thumbnail">
+        <img [src]="course.thumbnailUrl" [alt]="course.title" />
+      </div>
+      <div class="course-content">
+        <div class="course-header">
+          <h3 class="course-title">{{ course.title }}</h3>
+          <span class="course-level">{{ course.level }}</span>
+        </div>
+        <p class="course-description">{{ course.description }}</p>
+        <div class="course-meta">
+          <span class="instructor">👤 {{ course.instructor }}</span>
+          <span class="duration">⏱️ {{ course.duration }}h</span>
+        </div>
+        <div class="course-footer">
+          <div class="stats">
+            <span class="rating">⭐ {{ course.rating }}</span>
+            <span class="students">👥 {{ course.enrolledStudents }}</span>
+          </div>
+          <span class="category">{{ course.category }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading() && !error() && courses().length === 0" class="empty-state">
+    <p>No courses available at the moment.</p>
+  </div>
+</div>
